@@ -118,7 +118,8 @@ export const domPurifyCleaner = (place: Window & typeof globalThis): HtmlCleaner
       const styled = new Map<Element, string>();
       purify.addHook("uponSanitizeAttribute", (node, event) => keepsAttribute(node, event, styled));
       try {
-        const words = place.document.adoptNode(purify.sanitize(html, CONFIG));
+        // Null is for input a browser cannot parse, which HTML never is, and adoptNode throws on it.
+        const words = place.document.adoptNode(purify.sanitize(html, CONFIG) as DocumentFragment);
         for (const [node, said] of styled) applyStyles(node, said);
         return words;
       } finally {
