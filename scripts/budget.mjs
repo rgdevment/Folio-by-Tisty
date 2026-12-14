@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { constants, brotliCompressSync } from "node:zlib";
 
 // Decision 92 and the page's architecture: what every link downloads before it shows anything.
-const SCRIPTS_AT_MOST = 50_000;
+// 1 000 B of it came with dompurify 3.5.x, which took the scripts to 50 559 B (measured).
+const SCRIPTS_AT_MOST = 51_000;
 // The quality Cloudflare was measured to use.
 const BROTLI_QUALITY = 4;
 const ASSETS = "dist/page/assets";

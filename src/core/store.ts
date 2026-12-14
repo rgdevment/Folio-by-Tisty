@@ -153,15 +153,7 @@ export interface Owned {
 }
 
 export type Created =
-  | "created"
-  | "same"
-  | "taken"
-  | "shares_full"
-  | "languages_full"
-  | "no_anchor"
-  | "quota"
-  | "day_full"
-  | "bad_ttl";
+  "created" | "same" | "taken" | "shares_full" | "languages_full" | "no_anchor" | "quota" | "day_full" | "bad_ttl";
 export type Uploaded =
   | "stored"
   | "same"

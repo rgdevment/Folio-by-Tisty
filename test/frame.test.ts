@@ -88,6 +88,7 @@ beforeEach(() => {
   vi.stubGlobal("window", place);
   vi.stubGlobal("window", place);
   vi.stubGlobal("document", place.document);
+  vi.stubGlobal("CSSStyleSheet", place.CSSStyleSheet);
   vi.stubGlobal("DOMParser", place.DOMParser);
   vi.stubGlobal("MutationObserver", place.MutationObserver);
   vi.stubGlobal("AbortController", place.AbortController);
@@ -381,6 +382,7 @@ describe("a link that lets someone edit", () => {
     };
     vi.stubGlobal("window", place);
     vi.stubGlobal("document", place.document);
+    vi.stubGlobal("CSSStyleSheet", place.CSSStyleSheet);
     vi.stubGlobal("navigator", { languages: ["es-CL"] });
     vi.stubGlobal("location", place.location);
     draw(HELD);
@@ -526,7 +528,7 @@ describe("on paper", () => {
         }
       },
     );
-    (place.document as unknown as { adoptedStyleSheets: unknown[] }).adoptedStyleSheets = [];
+    Object.defineProperty(place.document, "adoptedStyleSheets", { writable: true, value: [] });
     draw(HELD);
     expect(sizes.at(-1)).toBe("@page { size: 210mm 297mm; }");
   });
@@ -1654,7 +1656,7 @@ describe("the paper", () => {
           }
         },
       );
-      (place.document as unknown as { adoptedStyleSheets: unknown[] }).adoptedStyleSheets = [];
+      Object.defineProperty(place.document, "adoptedStyleSheets", { writable: true, value: [] });
     });
 
     it("come after the toggle they depend on", () => {

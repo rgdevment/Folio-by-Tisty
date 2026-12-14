@@ -42,6 +42,8 @@ const designOf = (name: string): DesignsValues["designs"][string] => {
 
 const WITH_FALLBACK = /var\((--[\w-]+)(?:,\s*([^()]*(?:\([^()]*\))?))?\)/g;
 
+const hex = (part: string): string => Number(part).toString(16).padStart(2, "0");
+
 // jsdom cascades the custom properties and leaves each var() as it was written.
 const drawn = (css: string, html: string): ((selector: string, name: string) => string) => {
   const { document, getComputedStyle } = new JSDOM(`<style>${css}</style>${html}`).window;
@@ -50,7 +52,12 @@ const drawn = (css: string, html: string): ((selector: string, name: string) => 
       .getPropertyValue(name)
       .trim()
       .replace(/(\d)\/(\d)/g, "$1 / $2")
-      .replace(/,\s*/g, ", ");
+      .replace(/,\s*/g, ", ")
+      // A computed colour comes back as rgb(), and the contract writes it in hex.
+      .replace(
+        /rgb\((\d+), (\d+), (\d+)\)/g,
+        (_: string, ...parts: string[]) => `#${parts.slice(0, 3).map(hex).join("")}`,
+      );
   const resolved = (selector: string, said: string): string =>
     said.replace(WITH_FALLBACK, (_, name: string, otherwise = "") => {
       const value = property(selector, name);
@@ -119,10 +126,10 @@ describe("the designs of the contract", () => {
       for (const color of OF_STYLE) expect(worn(".sheet", `--tisty-${color}`)).toBe(STYLE.colors[theme][color]);
       expect(worn(".sheet", "--tisty-accent-soft")).toBe(ACCENT_SOFT.tisty?.[theme]);
       expect(worn(".sheet", "font-size")).toBe("15px");
-      expect(worn("h2", "color")).toBe("inherit");
-      expect(worn("h1", "font-family")).toBe("inherit");
+      expect(worn("h2", "color")).toBe(worn("blockquote.q", "color"));
+      expect(worn("h1", "font-family")).toBe(worn(".sheet", "font-family"));
       expect(worn("th", "--design-head")).toBe("");
-      expect(worn("th", "print-color-adjust")).toBe("inherit");
+      expect(worn("th", "print-color-adjust")).toBe(worn(".sheet", "print-color-adjust"));
     });
 
     it.each(DRESSED)("what has colours of its own keeps Tisty's in %s", (name) => {
@@ -132,8 +139,8 @@ describe("the designs of the contract", () => {
         expect(worn(own, "--tisty-accent-soft")).toBe(ACCENT_SOFT.tisty?.[theme]);
         expect(worn(own, "color")).toBe(STYLE.colors[theme].ink);
       }
-      expect(worn(".callout h3", "color")).toBe("inherit");
-      expect(worn(".callout h3", "font-family")).toBe("inherit");
+      expect(worn(".callout h3", "color")).toBe(worn("blockquote.callout", "color"));
+      expect(worn(".callout h3", "font-family")).toBe(worn("blockquote.callout", "font-family"));
       expect(worn(".in-note", "--design-head")).toBe("");
       expect(worn(".in-note", "--tisty-accent")).toBe(STYLE.colors[theme].accent);
       expect(worn("figure.diagram", "font-size")).toBe("15px");
@@ -141,16 +148,16 @@ describe("the designs of the contract", () => {
   });
 
   it.each([
-    ["bosque", "rule", "inherit"],
-    ["coral", "bar", "inherit"],
-    ["fiordo", "rule", "inherit"],
-    ["violeta", "bar", "inherit"],
-  ])("%s has its type, its title of kind %s and its tinted head", (name, title, headings) => {
+    ["bosque", "rule"],
+    ["coral", "bar"],
+    ["fiordo", "rule"],
+    ["violeta", "bar"],
+  ])("%s has its type, its title of kind %s and its tinted head", (name, title) => {
     const worn = drawn(inTheme("light"), sheetIn(name));
     const { line, accent, sheet } = designOf(name).light;
     expect(worn(".sheet", "font-size")).toBe("14.5px");
-    expect(worn(".sheet", "line-height")).toBe("1.65");
-    expect(worn("h2", "font-family").replaceAll(", ", ",")).toBe(headings);
+    expect(worn(".sheet", "line-height")).toBe("23.925px");
+    expect(worn("h2", "font-family")).toBe(worn("blockquote.q", "font-family"));
     expect(worn(".sheet", "--design-title")).toBe(title === "bar" ? `4px solid ${accent}` : `1px solid ${line}`);
     expect(worn(".sheet", "--design-head")).toBe(accent);
     expect(worn("th", "color")).toBe(sheet);
@@ -282,7 +289,7 @@ describe("printing with the page in dark", () => {
 
   it.each(NAMES)("lays %s over white paper, in its light colours", (name) => {
     const worn = drawn(onPaper(), sheetIn(name, '<blockquote class="callout" data-callout="idea"></blockquote>'));
-    expect(worn(".sheet", "background-color")).toBe("rgb(255, 255, 255)");
+    expect(worn(".sheet", "background-color")).toBe("#ffffff");
     expect(worn('[data-callout="idea"]', "--tisty-sheet")).toBe("#ffffff");
     expect(worn(".sheet", "--tisty-ink")).toBe(designOf(name).light.ink);
   });
@@ -376,11 +383,11 @@ describe("a design of its own", () => {
   it("has the type, the rule and the tint of the contract", () => {
     const worn = drawn(inTheme("light"), ownSheet());
     expect(worn(".sheet", "font-size")).toBe("14.5px");
-    expect(worn(".sheet", "line-height")).toBe("1.65");
+    expect(worn(".sheet", "line-height")).toBe("23.925px");
     expect(worn(".sheet", "--design-title")).toMatch(/^1px solid color-mix\(/);
     expect(worn(".sheet", "--design-head")).toBe(toneOf(own.headings, "ciruela", "light"));
     expect(worn("thead th", "color")).toBe(toneOf(own.sheets, "menta", "light"));
-    expect(worn("h2", "font-family")).toBe("inherit");
+    expect(worn("h2", "font-family")).toBe(worn("blockquote.q", "font-family"));
   });
 
   it.each(FONTS)("wears %s once it has come, and the text font of style while it comes", (font, { falls_to }) => {
@@ -400,7 +407,7 @@ describe("a design of its own", () => {
 
   it("is printed in its light colours over white", () => {
     const worn = drawn(onPaper(), ownSheet());
-    expect(worn(".sheet", "background-color")).toBe("rgb(255, 255, 255)");
+    expect(worn(".sheet", "background-color")).toBe("#ffffff");
     expect(worn(".sheet", "--tisty-ink")).toBe(toneOf(own.inks, "noche", "light"));
     expect(worn("thead th", "print-color-adjust")).toBe("exact");
   });

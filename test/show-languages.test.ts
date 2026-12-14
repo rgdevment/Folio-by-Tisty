@@ -124,6 +124,7 @@ beforeEach(() => {
   });
   vi.stubGlobal("fetch", fetched);
   vi.stubGlobal("document", place.document);
+  vi.stubGlobal("CSSStyleSheet", place.CSSStyleSheet);
   vi.stubGlobal("window", place);
   vi.stubGlobal("location", { href: place.location.href, replace: vi.fn(), hash: "" });
   vi.stubGlobal("FormData", place.FormData);

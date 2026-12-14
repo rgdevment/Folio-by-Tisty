@@ -35,6 +35,7 @@ beforeEach(() => {
   place = new JSDOM(readFileSync("src/page/index.html", "utf8"), { url: `https://tisty.cl/${ID}` }).window;
   replace = vi.fn();
   vi.stubGlobal("document", place.document);
+  vi.stubGlobal("CSSStyleSheet", place.CSSStyleSheet);
   vi.stubGlobal("navigator", { languages: ["es-CL"] });
   place.document.documentElement.lang = "es";
   vi.stubGlobal("location", { href: place.location.href, replace, hash: "" });

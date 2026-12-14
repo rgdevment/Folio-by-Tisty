@@ -76,6 +76,7 @@ beforeEach(() => {
   };
   vi.stubGlobal("window", place);
   vi.stubGlobal("document", place.document);
+  vi.stubGlobal("CSSStyleSheet", place.CSSStyleSheet);
   place.document.documentElement.lang = "es";
   vi.stubGlobal("DOMParser", place.DOMParser);
   vi.stubGlobal("MutationObserver", place.MutationObserver);
