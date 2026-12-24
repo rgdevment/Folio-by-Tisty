@@ -13,11 +13,13 @@ jobs:
     name: Check CLA signature
     permissions:
       actions: write
+      contents: read
       pull-requests: write
-    uses: rgdevment/cla-signatures/.github/workflows/cla.yml@0b313d465bc0edf42dc592d5f782434e108564f3 # v1.0.0
+    uses: rgment-dev/cla-signatures/.github/workflows/cla.yml@f9536b8bc9834ac22ed56c27d3f4f993e415a217
     with:
       project: folio
-      document-url: https://github.com/rgdevment/Folio-by-Tisty/blob/main/CLA.md
+      document-url: https://github.com/rgment-dev/Folio-by-Tisty/blob/main/CLA.md
+      document-path: CLA.md
       not-signed-message: >-
         Thanks for the pull request. Folio by Tisty is released under the FSL-1.1-ALv2, and each
         version opens under the Apache License 2.0 two years later, which requires a signature from
