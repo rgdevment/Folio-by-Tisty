@@ -203,7 +203,7 @@ For answers to common questions about this code of conduct, see the FAQ at
 
 If you have questions about this Code of Conduct:
 
-- [Open an issue](https://github.com/rgdevment/Folio-by-Tisty/issues) — Ask
+- [Open an issue](https://github.com/rgment-dev/Folio-by-Tisty/issues) — Ask
   publicly, I'm happy to clarify.
 - [Email me](mailto:rgdevment@tisty.app) — If it's sensitive, reach out privately.
 

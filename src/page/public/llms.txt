@@ -8,7 +8,7 @@
 - [How to share a document](https://rgdevment.dev/guides/share-a-document-with-someone-without-tisty/)
 - [Privacy policy](https://tisty.cl/privacy/)
 - [Terms](https://tisty.cl/terms/)
-- [Source code](https://github.com/rgdevment/Folio-by-Tisty), source available under FSL-1.1-ALv2
+- [Source code](https://github.com/rgment-dev/Folio-by-Tisty), source available under FSL-1.1-ALv2
 
 Folio is by Mario Hidalgo García (rgdevment). A shared document belongs to whoever wrote it: if you read one, or reuse any of it, keep its author and the licence it states, and do not republish it without permission. Keep the notices of the source code too.
 

@@ -12,7 +12,7 @@ export interface Platform {
 
 const DOWNLOADS: Record<Desktop, string> = {
   windows: "https://apps.microsoft.com/detail/9PGVWXD8X93N",
-  mac: "https://github.com/rgdevment/Tisty/releases/latest",
+  mac: "https://github.com/rgment-dev/Tisty/releases/latest",
 };
 const HANDHELD = /\b(android|iphone|ipad|ipod|cros)\b/i;
 

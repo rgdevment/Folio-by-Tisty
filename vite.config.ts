@@ -61,7 +61,7 @@ const licenses = (): Plugin => ({
     this.emitFile({
       type: "asset",
       fileName: "licenses.txt",
-      source: `Folio by Tisty, Copyright 2026 Mario Hidalgo G. (rgdevment)\nUnder FSL-1.1-ALv2: https://github.com/rgdevment/Folio-by-Tisty/blob/main/LICENSE\n\nDOMPurify ${version}, (c) Cure53 and other contributors\nUnder Apache-2.0 or MPL-2.0, at your choice.\nSource: https://github.com/cure53/DOMPurify\n\n${dompurifyFile("LICENSE")}\n${dompurifyFile("LICENSE-MPL")}\n\n@tisty/contracts ${contract.version}, (c) Mario Hidalgo G. (rgdevment)\nUnder AGPL-3.0-only, with the additional permission that lets Folio include it.\nSource: https://github.com/rgdevment/Tisty\n\n${contractFile("ADDITIONAL-PERMISSION.md")}\n${contractFile("LICENSE")}\n\nThe fonts a design of its own may wear, under the SIL Open Font License 1.1\n\n${fontLicenses(valuesOf<DesignsValues>("designs").own.fonts)}`,
+      source: `Folio by Tisty, Copyright 2026 Mario Hidalgo G. (rgdevment)\nUnder FSL-1.1-ALv2: https://github.com/rgment-dev/Folio-by-Tisty/blob/main/LICENSE\n\nDOMPurify ${version}, (c) Cure53 and other contributors\nUnder Apache-2.0 or MPL-2.0, at your choice.\nSource: https://github.com/cure53/DOMPurify\n\n${dompurifyFile("LICENSE")}\n${dompurifyFile("LICENSE-MPL")}\n\n@tisty/contracts ${contract.version}, (c) Mario Hidalgo G. (rgdevment)\nUnder AGPL-3.0-only, with the additional permission that lets Folio include it.\nSource: https://github.com/rgment-dev/Tisty\n\n${contractFile("ADDITIONAL-PERMISSION.md")}\n${contractFile("LICENSE")}\n\nThe fonts a design of its own may wear, under the SIL Open Font License 1.1\n\n${fontLicenses(valuesOf<DesignsValues>("designs").own.fonts)}`,
     });
   },
 });

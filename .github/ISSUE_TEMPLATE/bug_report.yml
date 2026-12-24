@@ -9,7 +9,7 @@ body:
 
         **Never paste a whole link here.** What goes after the `#` is the key that opens the document, and an issue is public. The part before the `#` is enough, or none of it.
 
-        A security problem goes to [a private advisory](https://github.com/rgdevment/Folio-by-Tisty/security/advisories/new), never here.
+        A security problem goes to [a private advisory](https://github.com/rgment-dev/Folio-by-Tisty/security/advisories/new), never here.
   - type: textarea
     id: what
     attributes:

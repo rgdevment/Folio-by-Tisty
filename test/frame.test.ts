@@ -258,9 +258,9 @@ describe("a web link alone in its paragraph", () => {
   };
 
   it("becomes a card of its site that says where it goes, and still leaves in another tab", () => {
-    const card = cardOf('<p><a href="https://www.github.com/rgdevment/Tisty/">Tisty en GitHub</a></p>');
+    const card = cardOf('<p><a href="https://www.github.com/rgment-dev/Tisty/">Tisty en GitHub</a></p>');
     expect(card?.querySelector(".card-name")?.textContent).toBe("Tisty en GitHub");
-    expect(card?.querySelector(".card-blurb")?.textContent).toBe("github.com/rgdevment/Tisty");
+    expect(card?.querySelector(".card-blurb")?.textContent).toBe("github.com/rgment-dev/Tisty");
     expect(card?.querySelector(".chip")?.textContent).toBe("github.com");
     expect(card?.querySelector(".card-tile")?.textContent).toBe("G");
     expect(card?.getAttribute("target")).toBe("_blank");
@@ -1214,7 +1214,7 @@ describe("editing in Tisty", () => {
   it("on a Mac, offers the download Tisty publishes", () => {
     drawOn("MacIntel");
     button().click();
-    expect(byId("get-tisty").getAttribute("href")).toBe("https://github.com/rgdevment/Tisty/releases/latest");
+    expect(byId("get-tisty").getAttribute("href")).toBe("https://github.com/rgment-dev/Tisty/releases/latest");
     expect(byId("get-tisty").textContent).toBe("Descargar para macOS (.dmg)");
   });
 

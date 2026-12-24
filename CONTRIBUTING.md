@@ -3,7 +3,7 @@
 Folio by Tisty is the service behind Tisty's shared links at tisty.cl,
 whose site is [www.tisty.app](https://www.tisty.app): the server and the page
 that reads a link. The Tisty app lives in [its own
-repository](https://github.com/rgdevment/Tisty), with its own guide.
+repository](https://github.com/rgment-dev/Tisty), with its own guide.
 
 Bug reports, feature discussions and pull requests are all welcome. Everyone
 taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -66,11 +66,11 @@ merging code into this repository requires the agreement.
 The service is written in TypeScript and runs on Cloudflare Workers. Its API is
 in [docs/openapi.yaml](docs/openapi.yaml). The earlier code, in Rust, stays in
 the `chore/rust-service-backup` branch of
-[the archived repository](https://github.com/rgdevment/Folio-by-Tisty-aglp).
+[the archived repository](https://github.com/rgment-dev/Folio-by-Tisty-aglp).
 Node 22 is all it asks for:
 
 ```sh
-git clone https://github.com/rgdevment/Folio-by-Tisty.git
+git clone https://github.com/rgment-dev/Folio-by-Tisty.git
 npm ci
 npm run limits
 ```
