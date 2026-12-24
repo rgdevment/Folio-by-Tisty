@@ -25,8 +25,8 @@ to an issue.
 
 Folio by Tisty is released under the [FSL-1.1-ALv2](LICENSE), and each version
 can also be used under the Apache License 2.0 two years after it is published.
-Every contributor signs a one-time [CLA](CLA.md) before their code can be
-merged. Publishing your code that way, or under another licence later on,
+Every contributor signs a one-time [CLA](CLA.md) before their work can be
+merged. Publishing your work that way, or under another licence later on,
 requires the right to do so, and that right has to come from each author
 explicitly.
 
@@ -41,7 +41,8 @@ I have read the CLA Document and I hereby sign the CLA
 ```
 
 That is it — every later Pull Request from the same account is covered, and so
-is anything you sent before signing. A signature for Tisty does not cover this
+is anything you sent before signing. A later version of the CLA may need a new
+signature; the bot asks for it then. A signature for Tisty does not cover this
 repository: it keeps its own record.
 
 **Code in an issue or in a review suggestion counts too.** The bot only watches
@@ -59,7 +60,7 @@ patch itself, and a maintainer will write it.
 
 If you would rather not sign, you can still use the service, report bugs,
 request features, discuss design, and fork the project under its licence. Only
-merging code into this repository requires the agreement.
+merging into this repository requires the agreement.
 
 ## Development setup
 
