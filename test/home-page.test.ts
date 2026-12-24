@@ -102,13 +102,13 @@ describe("the home page", () => {
 
   it.each(LANGUAGES)("in %s leads its code link to Tisty's source code", (language) => {
     expect(HOME[language]).toContain(
-      `<a href="https://github.com/rgdevment/Tisty">${language === "es" ? "Código" : "Code"}</a>`,
+      `<a href="https://github.com/rgment-dev/Tisty">${language === "es" ? "Código" : "Code"}</a>`,
     );
   });
 
   it("leads the missing page's code links to Tisty's source code, in both languages", () => {
-    expect(MISSING).toContain('<a href="https://github.com/rgdevment/Tisty" lang="es">Código</a>');
-    expect(MISSING).toContain('<a href="https://github.com/rgdevment/Tisty" lang="en">Code</a>');
+    expect(MISSING).toContain('<a href="https://github.com/rgment-dev/Tisty" lang="es">Código</a>');
+    expect(MISSING).toContain('<a href="https://github.com/rgment-dev/Tisty" lang="en">Code</a>');
   });
 
   it("is where the reader's name leads", () => {

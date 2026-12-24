@@ -6,7 +6,7 @@ Cubre el servicio Folio: sus links en tisty.cl, su API bajo
 `/api/v1/`, la página que lee un link, la portada de tisty.cl y su página para
 un link que ya no está, el panel del operador y el formato del sobre que hablan
 la app y el servidor.
-La app Tisty tiene su propia [política de seguridad](https://github.com/rgdevment/Tisty/blob/main/SECURITY.md).
+La app Tisty tiene su propia [política de seguridad](https://github.com/rgment-dev/Tisty/blob/main/SECURITY.md).
 
 ## Reportar una vulnerabilidad
 
@@ -66,8 +66,9 @@ amenazas legales.
   decidiera cambiar ese código para robar llaves. El código es público para que
   cualquiera lo revise, y cada versión publica una lista atestada del código de
   la página, para compararla con lo que se sirve, que se comprueba con
-  `gh attestation verify SHA256SUMS --repo rgdevment/Folio-by-Tisty`; entre dos
-  apps Tisty esto no aplica.
+  `gh attestation verify SHA256SUMS --repo rgment-dev/Folio-by-Tisty`. Las
+  versiones hasta la 0.1.32 se firmaron con el nombre anterior de la cuenta, y
+  responden a `rgdevment/Folio-by-Tisty`. Entre dos apps Tisty esto no aplica.
 - **Quien tiene un link lo lee,** y puede pasarlo. Un link no se puede retirar
   salvo dejando de compartir.
 - **Lo que el servicio ve igual:** tamaños, horas, el id del link y, por unos

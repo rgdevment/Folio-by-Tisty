@@ -6,7 +6,7 @@ This covers the Folio service: its links at tisty.cl, its API under
 `/api/v1/`, the page that reads a link, the home of tisty.cl and its page for a
 link that is gone, the operator's panel, and the envelope format both the app
 and the server speak.
-The Tisty app has a [security policy of its own](https://github.com/rgdevment/Tisty/blob/main/SECURITY.md).
+The Tisty app has a [security policy of its own](https://github.com/rgment-dev/Tisty/blob/main/SECURITY.md).
 
 ## Reporting a vulnerability
 
@@ -64,8 +64,9 @@ be met with legal threats.
   to change that code to steal keys. The code is public so anyone can check it,
   and each release publishes an attested list of the page's code to compare with
   what is served, checked with
-  `gh attestation verify SHA256SUMS --repo rgdevment/Folio-by-Tisty`; between two
-  Tisty apps this does not apply.
+  `gh attestation verify SHA256SUMS --repo rgment-dev/Folio-by-Tisty`. Versions
+  up to 0.1.32 were signed under the account's former name, and answer to
+  `rgdevment/Folio-by-Tisty`. Between two Tisty apps this does not apply.
 - **Whoever holds a link reads it,** and can pass it on. A link cannot be taken
   back except by stopping the share.
 - **What the service sees anyway:** sizes, times, the link's id, and for a few

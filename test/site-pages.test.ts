@@ -88,7 +88,7 @@ describe("the policy pages of tisty.cl", () => {
 
   it("sends the terms' licence to the repository", () => {
     expect(linksIn(pageOf(policyAt("/terms/")))).toContain(
-      "https://github.com/rgdevment/Folio-by-Tisty/blob/main/LICENSE",
+      "https://github.com/rgment-dev/Folio-by-Tisty/blob/main/LICENSE",
     );
   });
 
@@ -107,7 +107,7 @@ describe("the policy pages of tisty.cl", () => {
         "/es/terminos/#reportes-y-retiro",
         "/terms/",
         "/privacy/",
-        "https://github.com/rgdevment/Folio-by-Tisty/blob/main/docs/SEGURIDAD.md#fallas",
+        "https://github.com/rgment-dev/Folio-by-Tisty/blob/main/docs/SEGURIDAD.md#fallas",
         "#qu%C3%A9-guarda",
       ]),
     );

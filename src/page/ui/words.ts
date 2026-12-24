@@ -2,7 +2,7 @@ import type { Verdict } from "@tisty/contracts";
 import type { EnvelopeRefusal } from "../../rules/envelope";
 import type { Speech } from "../languages";
 
-const GITHUB_DOCS = "https://github.com/rgdevment/Folio-by-Tisty/blob/main/docs";
+const GITHUB_DOCS = "https://github.com/rgment-dev/Folio-by-Tisty/blob/main/docs";
 
 const es = {
   loading: "Abriendo el documento…",

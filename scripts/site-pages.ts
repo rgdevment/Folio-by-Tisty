@@ -14,7 +14,7 @@ export interface Policy {
 }
 
 const SITE = "https://tisty.cl";
-const REPOSITORY = "https://github.com/rgdevment/Folio-by-Tisty/blob/main";
+const REPOSITORY = "https://github.com/rgment-dev/Folio-by-Tisty/blob/main";
 const HOME: Record<Language, string> = { en: "/", es: "/es/" };
 
 export const HOME_FILES: Record<Language, string> = {

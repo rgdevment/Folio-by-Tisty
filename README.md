@@ -76,10 +76,10 @@ There is no company behind it and nobody makes money from it. Contact:
 It is being written again from scratch in TypeScript, on Cloudflare Workers, D1
 and R2, and the service is open, in beta: [tisty.cl](https://tisty.cl)
 says what it is. It speaks to the
-[Tisty app](https://github.com/rgdevment/Tisty) through a contract that the
+[Tisty app](https://github.com/rgment-dev/Tisty) through a contract that the
 app's repository keeps: the formats of what travels and the style rules of a
 page. The earlier code, in Rust, stays in the `chore/rust-service-backup`
-branch of [the archived repository](https://github.com/rgdevment/Folio-by-Tisty-aglp).
+branch of [the archived repository](https://github.com/rgment-dev/Folio-by-Tisty-aglp).
 
 ## Licence
 
@@ -94,7 +94,7 @@ License](LICENSE) (FSL-1.1-ALv2).
   also be used under the Apache License 2.0, with no limit on competing.
 
 The contract with Tisty is included under
-[an additional permission](https://github.com/rgdevment/Tisty/blob/main/contracts/ADDITIONAL-PERMISSION.md),
+[an additional permission](https://github.com/rgment-dev/Tisty/blob/main/contracts/ADDITIONAL-PERMISSION.md),
 as it is published and without changes. Anywhere else, or changed, it stays under
 the AGPL-3.0.
 
@@ -108,4 +108,4 @@ drawings of the mark and the mascot, `src/page/public/icon.svg` and
 `src/page/public/tisto.svg`, are not part of it.
 
 What came before this repository, up to commit `dad2c24`, stays under the
-AGPL-3.0 in [its archive](https://github.com/rgdevment/Folio-by-Tisty-aglp).
+AGPL-3.0 in [its archive](https://github.com/rgment-dev/Folio-by-Tisty-aglp).

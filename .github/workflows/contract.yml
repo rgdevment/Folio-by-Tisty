@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  CONTRACT_REPO: rgdevment/Tisty
+  CONTRACT_REPO: rgment-dev/Tisty
 
 jobs:
   newer:
