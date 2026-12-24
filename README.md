@@ -29,7 +29,7 @@ up, and the agent they work with, starts from what you know. Your memory stays
 on your disk; Folio only carries a copy, and it carries documents, not tasks.
 
 > **It does not promise what the app promises.** The Tisty app has no server
-> and collects nothing. Folio does run a server: it keeps encrypted copies
+> of its own. Folio does run a server: it keeps encrypted copies
 > until they expire, counts reads and keeps a few anonymous records. What it
 > keeps, why and for how long is in its [privacy policy](docs/PRIVACY.md).
 
